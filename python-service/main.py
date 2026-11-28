@@ -3,7 +3,7 @@ import hmac
 
 from fastapi import FastAPI, HTTPException, Header, Depends
 from fastapi.middleware.cors import CORSMiddleware
-from pydantic import BaseModel
+from pydantic import BaseModel, Field
 from datetime import date
 from typing import Optional
 
@@ -70,8 +70,8 @@ class ChartRequest(BaseModel):
     day: int
     hour: int
     minute: int
-    lat: float
-    lng: float
+    lat: float = Field(ge=-90, le=90)
+    lng: float = Field(ge=-180, le=180)
     tz_str: str
 
 
@@ -93,8 +93,8 @@ class MuhurtaRequest(BaseModel):
     year: int
     month: int
     day: int
-    lat: float
-    lng: float
+    lat: float = Field(ge=-90, le=90)
+    lng: float = Field(ge=-180, le=180)
     tz_str: str
     city: str = ""
 
